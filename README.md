@@ -114,20 +114,24 @@ mucho más estable.
 
 ## Cómo correrlo
 
+Desde esta carpeta, con las librerías de `requirements.txt` instaladas
+(`pip install -r requirements.txt`):
+
 ```bash
-uv run streamlit run projects/market-making/app.py
+streamlit run app.py
 ```
 
 ```bash
-uv run python projects/market-making/run_experiments.py
+python run_experiments.py
 ```
 
 ```bash
-uv run pytest projects/market-making/tests
+pytest tests
 ```
 
-Para bajar datos nuevos de Binance: `uv run python -m mm.calibration` desde la carpeta
-del proyecto, o el botón "Bajar datos nuevos" en la app.
+Para bajar datos nuevos de Binance: `python -m mm.calibration`, o el botón "Bajar datos
+nuevos" en la app. Si el servidor no tiene acceso a Binance (Binance bloquea EE.UU.,
+donde corre Streamlit Cloud), la app usa la muestra guardada en `data/`.
 
 ## Estructura
 - `mm/model.py`: fórmulas cerradas (precio de reserva, spread óptimo, intensidad).

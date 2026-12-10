@@ -1,6 +1,6 @@
 """App interactiva: Avellaneda-Stoikov vs. spread fijo.
 
-Correr con:  uv run streamlit run projects/market-making/app.py
+Correr desde esta carpeta con:  streamlit run app.py
 """
 import sys
 from pathlib import Path
@@ -11,6 +11,9 @@ from plotly.subplots import make_subplots
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Recargar el motor en cada ejecución (evita módulos viejos en memoria tras un redeploy).
+for _m in [m for m in sys.modules if m == "mm" or m.startswith("mm.")]:
+    del sys.modules[_m]
 from mm import MarketParams, comparison_table, compare, reservation_price  # noqa: E402
 from mm.calibration import calibrate, load_or_fetch  # noqa: E402
 
@@ -22,7 +25,14 @@ st.caption("Un market maker cotiza compra y venta; gana el spread pero carga rie
 
 @st.cache_data(show_spinner="Calibrando con trades de BTC/USDT…")
 def get_calibration(refresh: bool):
-    c = calibrate(load_or_fetch(refresh=refresh))
+    try:
+        trades = load_or_fetch(refresh=refresh)
+    except Exception:  # sin acceso a Binance (p. ej. servidor en EE.UU.): usar la muestra guardada
+        if not refresh:
+            raise
+        st.warning("No se pudo conectar con Binance desde este servidor; uso la muestra guardada.")
+        trades = load_or_fetch(refresh=False)
+    c = calibrate(trades)
     return {k: c[k] for k in ("sigma", "A", "k", "s0", "n_trades", "seconds")}, c["curve"], c["mid"]
 
 

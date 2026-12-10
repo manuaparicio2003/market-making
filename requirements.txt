@@ -1,0 +1,9 @@
+# Librerías de la app (Streamlit Community Cloud las instala desde acá).
+streamlit==1.67.0
+plotly==7.1.0
+pandas==3.1.1
+numpy==2.5.5
+ccxt==4.5.64
+matplotlib==3.11.2
+# Solo para los tests:
+pytest==9.2.0
