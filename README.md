@@ -1,5 +1,7 @@
 # Simulador de market making: Avellaneda-Stoikov vs. spread fijo
 
+**App en vivo:** https://market-making-avellaneda-stoikov.streamlit.app
+
 ## El problema financiero
 
 Un market maker cotiza a la vez un precio de compra (bid) y uno de venta (ask) y gana
